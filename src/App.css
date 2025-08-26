@@ -1,0 +1,103 @@
+:root{
+  --bg:#0f172a;        /* slate-900-ish */
+  --panel:#111827;     /* gray-900-ish */
+  --muted:#94a3b8;     /* slate-400 */
+  --text:#e5e7eb;      /* gray-200 */
+  --accent:#22d3ee;    /* cyan-400 */
+  --accent-2:#38bdf8;  /* sky-400 */
+  --danger:#ef4444;
+  --ok:#22c55e;
+  --shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+*{ box-sizing:border-box }
+html, body, #root{ height:100% }
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:linear-gradient(180deg, #0b1020 0%, #0f172a 100%);
+  color:var(--text);
+}
+
+a{ color:inherit; text-decoration:none }
+.active{ color:var(--accent) }
+
+.app{ display:flex; flex-direction:column; min-height:100% }
+.layout{ display:grid; grid-template-columns: 240px 1fr; gap:16px; padding:16px }
+@media (max-width: 900px){
+  .layout{ grid-template-columns: 1fr }
+  .sidebar{ order:2 }
+}
+
+.navbar{
+  backdrop-filter: blur(8px);
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; border-bottom:1px solid #1f2937; background:rgba(17,24,39,0.6);
+}
+
+.brand{ display:flex; gap:10px; align-items:center; }
+.brand .logo{
+  width:36px; height:36px; border-radius:12px;
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: var(--shadow);
+}
+.brand h1{ font-size:18px; margin:0 }
+
+.sidebar{
+  background:var(--panel); border:1px solid #1f2937; border-radius:16px; padding:16px; box-shadow: var(--shadow);
+  height: fit-content;
+}
+.sidebar nav{ display:flex; flex-direction:column; gap:10px }
+.sidebar a{
+  padding:10px 12px; border-radius:10px; color:var(--muted); transition: .15s ease;
+}
+.sidebar a:hover{ background:#0b1324; color:var(--text) }
+
+.content{ min-height:60vh }
+
+.grid{
+  display:grid; gap:16px;
+}
+.grid.cards{ grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px){ .grid.cards{ grid-template-columns: 1fr } }
+
+.card{
+  background:var(--panel); border:1px solid #1f2937; border-radius:16px; padding:16px; box-shadow: var(--shadow);
+}
+.card .title{ color:var(--muted); font-size:14px; margin:0 0 6px }
+.card .value{ font-size:28px; font-weight:700; margin:0 }
+.card .trend{ font-size:12px; color: var(--muted) }
+
+.table-wrap{ overflow:auto }
+table{ width:100%; border-collapse:collapse }
+thead th{
+  text-align:left; font-weight:600; font-size:13px; color:var(--muted); border-bottom:1px solid #1f2937; padding:10px
+}
+tbody td{ border-bottom:1px solid #1f2937; padding:10px; font-size:14px }
+.badge{ padding:3px 8px; border-radius:999px; font-size:12px; border:1px solid #1f2937; background:#0b1324; color:var(--text) }
+
+.controls{
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px
+}
+input[type="text"], select, input[type="number"], input[type="date"]{
+  background:#0b1324; color:var(--text); border:1px solid #1f2937; padding:10px 12px; border-radius:10px; outline:none
+}
+button{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#0b1020; font-weight:600; border:none; padding:10px 14px; border-radius:12px; cursor:pointer; transition:.15s ease;
+}
+button:hover{ filter:brightness(1.05) }
+button.ghost{
+  background:transparent; color:var(--text); border:1px solid #1f2937;
+}
+
+.section-title{ margin:0 0 8px; font-size:18px }
+
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; z-index:50;
+}
+.modal{
+  width:min(560px, 92vw); background:var(--panel); border:1px solid #1f2937; border-radius:16px; box-shadow:var(--shadow); padding:16px;
+}
+.modal .header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px }
+.modal .header h3{ margin:0 }
